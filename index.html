@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine For Him 💘</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family:'Segoe UI',sans-serif;
+  background: linear-gradient(to top right,#1a001f,#4b004f,#ff4da6);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Glow title */
+h1{
+  margin-top:60px;
+  font-size:32px;
+  text-shadow:0 0 20px pink, 0 0 40px hotpink;
+}
+
+#result{
+  font-size:60px;
+  height:70px;
+}
+
+#extra{
+  font-size:20px;
+  min-height:50px;
+  margin-top:10px;
+  color:#ffd6f5;
+}
+
+/* Buttons */
+button{
+  padding:15px 35px;
+  font-size:20px;
+  border:none;
+  border-radius:30px;
+  margin:10px;
+  cursor:pointer;
+  background:rgba(255,255,255,0.2);
+  color:white;
+  transition:0.3s;
+}
+
+button:hover{
+  background:hotpink;
+  transform:scale(1.1);
+}
+
+#noBtn{
+  position:absolute;
+}
+
+/* Teddy & Panda */
+.teddy,.panda{
+  font-size:60px;
+  margin-top:20px;
+}
+
+/* Dancing animation */
+.dance{
+  animation:dance 0.6s infinite alternate;
+}
+
+@keyframes dance{
+  from{transform:rotate(-20deg) scale(1.2);}
+  to{transform:rotate(20deg) scale(1.2);}
+}
+
+/* Falling animation */
+.rose,.confetti{
+  position:fixed;
+  top:-20px;
+  font-size:28px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question"></h1>
+
+<div class="teddy" id="teddies">🧸 🧸 🧸</div>
+<div class="panda" id="pandas">🐼 🐼 🐼</div>
+
+<div id="result"></div>
+<div id="extra"></div>
+
+<button onclick="answer(true)">YES 💕</button>
+<button id="noBtn" onclick="answer(false)">NO 😒</button>
+
+<script>
+
+let step=0;
+let yesCount=0;
+let noCount=0;
+
+const quiz=[
+{q:"WILL YOU BE MY VALENTINE HONEY!!!!? 💘",
+ extraNo:["YAKO DABBA😔","NAN NIN HEART ALI ILVAA?","NAN ANDRE NINGE ISTA ILVAA? 🥺"]},
+{q:"NIN NAN JOTHE LIFE TIME YAGLU JOTHE ALI IRTIYAA? 💞",
+ extraNo:["MISS MAKONALVAA? 😢","LIFE KALI KALI ANSALVAA? 😭"]},
+{q:"NINGE NAN GINTA BETTER OPTION SIKRE NANA BITDITIYAA? 😒",
+ extraNo:["NAAN NINGE MATTER YE ILVAA? 💔","NAN HEART GE NOV AYTHU🥺"]}
+];
+
+function loadQuestion(){
+  document.getElementById("question").innerText=quiz[step].q;
+  document.getElementById("extra").innerText="";
+  document.getElementById("result").innerText="";
+  resetFaces();
+}
+
+function resetFaces(){
+  document.getElementById("teddies").innerHTML="🧸 🧸 🧸";
+  document.getElementById("pandas").innerHTML="🐼 🐼 🐼";
+  document.getElementById("teddies").className="teddy";
+  document.getElementById("pandas").className="panda";
+}
+
+function moveNoButton(){
+  const btn=document.getElementById("noBtn");
+  btn.style.left=Math.random()*75+"vw";
+  btn.style.top=Math.random()*75+"vh";
+}
+
+function answer(isYes){
+
+  const t=document.getElementById("teddies");
+  const p=document.getElementById("pandas");
+
+  if(isYes){
+    yesCount++;
+    document.getElementById("result").innerHTML="💖 YESSSS 💖";
+
+    t.innerHTML="🧸💃 🧸💃 🧸💃";
+    p.innerHTML="🐼😍 🐼😍 🐼😍";
+
+    t.className="teddy dance";
+    p.className="panda dance";
+
+    startConfetti();
+    startRoses();
+
+    setTimeout(()=>{
+      step++;
+      if(step<quiz.length) loadQuestion();
+      else finalProposal();
+    },2000);
+
+  }else{
+    noCount++;
+    document.getElementById("result").innerHTML="💔";
+    moveNoButton();
+    const lines=quiz[step].extraNo;
+    document.getElementById("extra").innerText=
+      lines[Math.floor(Math.random()*lines.length)];
+  }
+}
+
+/* 🎉 Confetti */
+function startConfetti(){
+  for(let i=0;i<150;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.innerText="🎉";
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=Math.random()*3+2+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+
+/* 🌹 Roses */
+function startRoses(){
+  for(let i=0;i<120;i++){
+    let r=document.createElement("div");
+    r.className="rose";
+    r.innerText="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDuration=Math.random()*4+3+"s";
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(),6000);
+  }
+}
+
+function finalProposal(){
+  document.body.innerHTML=`
+  <h1 style="margin-top:120px;">He Said YES 💍💖</h1>
+  <h2>Namma Love Story Official 💞</h2>
+  <h3>YES clicks ❤️ : ${yesCount}</h3>
+  <h3>NO clicks 💔 : ${noCount}</h3>
+  <div style="font-size:80px;">🧸💃 🐼😍 🧸💃</div>
+  `;
+  startConfetti();
+  startRoses();
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
